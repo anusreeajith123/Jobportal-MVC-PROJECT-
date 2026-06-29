@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Jobportal.Models.Applicantview>
+@{
+    ViewBag.Title = "ViewApplicants";
+}
+
+<h2>Applicants</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Candidate Name</th>
+        <th>Email</th>
+        <th>Applied Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+<tr>
+    <td>@item.CandidateName</td>
+    <td>@item.Email</td>
+    <td>@item.ApplyDate</td>
+    <td>@item.Status</td>
+    <td>
+        @Html.ActionLink(
+            "Update Status",
+            "UpdateStatus",
+            "Empdas",
+            new { id = item.Application_id },
+            null)
+    </td>
+
+</tr>}
+</table>
+
+<p>
+    @Html.ActionLink("Back to My Jobs", "MyJobs", "Empdas")
+</p>
+

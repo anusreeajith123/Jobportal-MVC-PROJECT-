@@ -1,0 +1,26 @@
+﻿@model Jobportal.appli_tab
+@{
+    ViewBag.Title = "UpdateStatus";
+}
+
+<h2>Update Application Status</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.Application_id)
+
+    <p>Status</p>
+
+    @Html.DropDownListFor(m => m.Status,
+        new List<SelectListItem>
+        {
+            new SelectListItem { Text="Applied", Value="Applied" },
+            new SelectListItem { Text="Shortlisted", Value="Shortlisted" },
+            new SelectListItem { Text="Selected", Value="Selected" },
+            new SelectListItem { Text="Rejected", Value="Rejected" }
+        })
+
+    <br /><br />
+
+    <input type="submit" value="Update Status" />
+}

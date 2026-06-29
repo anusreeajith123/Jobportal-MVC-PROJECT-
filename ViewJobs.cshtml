@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Jobportal.job_tab>
+
+<h2>View Jobs</h2>
+
+<a class="btn btn-primary" href="@Url.Action("MyApplications","ViewAppl")">
+    My Applications
+</a>
+
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>Job ID</th>
+        <th>Job Title</th>
+        <th>Description</th>
+        <th>Skills Required</th>
+        <th>Experience</th>
+        <th>Salary</th>
+        <th>Location</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+<tr>
+    <td>@item.Job_id</td>
+    <td>@item.Jobtitle</td>
+    <td>
+        @(string.IsNullOrEmpty(item.Job_des)
+        ? "Not provided"
+        : item.Job_des)
+    </td>
+    <td>@item.Skills_req</td>
+    <td>@item.Experience</td>
+    <td>@item.Salary</td>
+    <td>@item.Location</td>
+
+    <td>
+        @Html.ActionLink("Apply", "ApplyJob", "Apply",
+            new { id = item.Job_id }, null)
+    </td>
+</tr>}
+</table>

@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Jobportal.job_tab>
+@{
+    ViewBag.Title = "MyJobs";
+}
+
+<h2>My Jobs</h2>
+
+@if (TempData["Message"] != null)
+{
+<div style="color:green; font-weight:bold; margin-bottom:10px;">
+    @TempData["Message"]
+</div>}
+
+<table class="table table-bordered">
+    <tr>
+        <th>Job ID</th>
+        <th>Job Title</th>
+        <th>Description</th>
+        <th>Skills</th>
+        <th>Experience</th>
+        <th>Salary</th>
+        <th>Location</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Job_id</td>
+            <td>@item.Jobtitle</td>
+            <td>
+                @(string.IsNullOrEmpty(item.Job_des)
+                    ? "Not provided"
+                    : item.Job_des)
+            </td>
+            <td>@item.Skills_req</td>
+            <td>@item.Experience</td>
+            <td>@item.Salary</td>
+            <td>@item.Location</td>
+            <td>
+                @Html.ActionLink(
+                    "View Applicants",
+                    "ViewApplicants",
+                    "Empdas",
+                    new { id = item.Job_id },
+                    null)
+            </td>
+        </tr>
+}
+</table>
+
+<p>
+    @Html.ActionLink("Back to Dashboard", "Index", "Empdas")
+</p>
+

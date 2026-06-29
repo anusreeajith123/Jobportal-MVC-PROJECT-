@@ -1,0 +1,54 @@
+﻿@model Jobportal.Models.Regjo
+@{
+    ViewBag.Title = "Register_click";
+}
+
+<h2>Registration process</h2>
+@using (Html.BeginForm("Register_click", "Reg", FormMethod.Post))
+{
+<table>
+
+    <tr>
+        <td>Name</td>
+        <td>@Html.TextBoxFor(m => m.Name)</td>
+    </tr>
+
+    <tr>
+        <td>Email</td>
+        <td>@Html.TextBoxFor(m => m.Email)</td>
+    </tr>
+
+    <tr>
+        <td>Password</td>
+        <td>@Html.PasswordFor(m => m.Password)</td>
+    </tr>
+
+    <tr>
+        <td>Phone</td>
+        <td>@Html.TextBoxFor(m => m.Phone)</td>
+    </tr>
+
+    <tr>
+        <td>Role</td>
+        <td>
+            @Html.DropDownListFor(m => m.Role,
+            new List<SelectListItem>
+            {
+                new SelectListItem{Text="Candidate",Value="Candidate"},
+                new SelectListItem{Text="Employer",Value="Employer"}
+            },
+            "Select Role")
+        </td>
+    </tr>
+
+    <tr>
+        <td></td>
+        <td>
+            <input type="submit" value="Register" />
+        </td>
+    </tr>
+
+</table>}
+
+@ViewBag.Message
+

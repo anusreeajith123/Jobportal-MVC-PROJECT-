@@ -1,0 +1,422 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="MVCprojectModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="appli_tab">
+          <Key>
+            <PropertyRef Name="Application_id" />
+          </Key>
+          <Property Name="Application_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Job_id" Type="int" Nullable="false" />
+          <Property Name="Candidate_id" Type="int" Nullable="false" />
+          <Property Name="Apply_date" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Candi_tab">
+          <Key>
+            <PropertyRef Name="candi_id" />
+          </Key>
+          <Property Name="candi_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="User_id" Type="int" Nullable="false" />
+          <Property Name="Qualification" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Skills" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="Resume" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="cate_tab">
+          <Key>
+            <PropertyRef Name="cate_id" />
+          </Key>
+          <Property Name="cate_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Cate_name" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Ep_tab">
+          <Key>
+            <PropertyRef Name="Employee_Id" />
+          </Key>
+          <Property Name="Employee_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="User_id" Type="int" Nullable="false" />
+          <Property Name="Company_Name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Location" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="inte_tab">
+          <Key>
+            <PropertyRef Name="inte_id" />
+          </Key>
+          <Property Name="inte_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="appli_id" Type="int" Nullable="false" />
+          <Property Name="inte_date" Type="datetime" Nullable="false" />
+          <Property Name="inte_mode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Remark" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="job_tab">
+          <Key>
+            <PropertyRef Name="Job_id" />
+          </Key>
+          <Property Name="Job_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Employee_id" Type="int" Nullable="false" />
+          <Property Name="Jobtitle" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Job_des" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Skills_req" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Experience" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Salary" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Location" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Regi_tab">
+          <Key>
+            <PropertyRef Name="User_id" />
+          </Key>
+          <Property Name="User_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Password" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="bigint" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="RegisterDate" Type="datetime" Nullable="false" />
+          <Property Name="Role" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <Function Name="sp_ApplyJob" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Job_id" Type="int" Mode="In" />
+          <Parameter Name="Candidate_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertCandidate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="User_id" Type="int" Mode="In" />
+          <Parameter Name="Qualification" Type="varchar" Mode="In" />
+          <Parameter Name="Skills" Type="varchar" Mode="In" />
+          <Parameter Name="Resume" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertCategory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Cate_name" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertEmployer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="User_id" Type="int" Mode="In" />
+          <Parameter Name="Company_Name" Type="varchar" Mode="In" />
+          <Parameter Name="Location" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertJob" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Employee_id" Type="int" Mode="In" />
+          <Parameter Name="Jobtitle" Type="varchar" Mode="In" />
+          <Parameter Name="Job_des" Type="varchar" Mode="In" />
+          <Parameter Name="Skills_req" Type="varchar" Mode="In" />
+          <Parameter Name="Experience" Type="varchar" Mode="In" />
+          <Parameter Name="Salary" Type="decimal" Mode="In" />
+          <Parameter Name="Location" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertReg" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Name" Type="varchar" Mode="In" />
+          <Parameter Name="Email" Type="varchar" Mode="In" />
+          <Parameter Name="Password" Type="varchar" Mode="In" />
+          <Parameter Name="Phone" Type="bigint" Mode="In" />
+          <Parameter Name="Role" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_Login" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Email" Type="varchar" Mode="In" />
+          <Parameter Name="Password" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_ScheduleInterview" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="appli_id" Type="int" Mode="In" />
+          <Parameter Name="inte_date" Type="datetime" Mode="In" />
+          <Parameter Name="inte_mode" Type="varchar" Mode="In" />
+          <Parameter Name="Remark" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_ViewCategory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_ViewJobs" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_ViewUsers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="MVCprojectModelStoreContainer">
+          <EntitySet Name="appli_tab" EntityType="Self.appli_tab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Candi_tab" EntityType="Self.Candi_tab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="cate_tab" EntityType="Self.cate_tab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Ep_tab" EntityType="Self.Ep_tab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="inte_tab" EntityType="Self.inte_tab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="job_tab" EntityType="Self.job_tab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Regi_tab" EntityType="Self.Regi_tab" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MVCprojectModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="appli_tab">
+          <Key>
+            <PropertyRef Name="Application_id" />
+          </Key>
+          <Property Name="Application_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Job_id" Type="Int32" Nullable="false" />
+          <Property Name="Candidate_id" Type="Int32" Nullable="false" />
+          <Property Name="Apply_date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Candi_tab">
+          <Key>
+            <PropertyRef Name="candi_id" />
+          </Key>
+          <Property Name="candi_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="User_id" Type="Int32" Nullable="false" />
+          <Property Name="Qualification" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Skills" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Resume" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="cate_tab">
+          <Key>
+            <PropertyRef Name="cate_id" />
+          </Key>
+          <Property Name="cate_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Cate_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Ep_tab">
+          <Key>
+            <PropertyRef Name="Employee_Id" />
+          </Key>
+          <Property Name="Employee_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="User_id" Type="Int32" Nullable="false" />
+          <Property Name="Company_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Location" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="inte_tab">
+          <Key>
+            <PropertyRef Name="inte_id" />
+          </Key>
+          <Property Name="inte_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="appli_id" Type="Int32" Nullable="false" />
+          <Property Name="inte_date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="inte_mode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Remark" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="job_tab">
+          <Key>
+            <PropertyRef Name="Job_id" />
+          </Key>
+          <Property Name="Job_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Employee_id" Type="Int32" Nullable="false" />
+          <Property Name="Jobtitle" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Job_des" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Skills_req" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Experience" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Salary" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Location" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Regi_tab">
+          <Key>
+            <PropertyRef Name="User_id" />
+          </Key>
+          <Property Name="User_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Phone" Type="Int64" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RegisterDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="MVCprojectEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="appli_tab" EntityType="Self.appli_tab" />
+          <EntitySet Name="Candi_tab" EntityType="Self.Candi_tab" />
+          <EntitySet Name="cate_tab" EntityType="Self.cate_tab" />
+          <EntitySet Name="Ep_tab" EntityType="Self.Ep_tab" />
+          <EntitySet Name="inte_tab" EntityType="Self.inte_tab" />
+          <EntitySet Name="job_tab" EntityType="Self.job_tab" />
+          <EntitySet Name="Regi_tab" EntityType="Self.Regi_tab" />
+          <FunctionImport Name="sp_ApplyJob">
+            <Parameter Name="Job_id" Mode="In" Type="Int32" />
+            <Parameter Name="Candidate_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertCandidate">
+            <Parameter Name="User_id" Mode="In" Type="Int32" />
+            <Parameter Name="Qualification" Mode="In" Type="String" />
+            <Parameter Name="Skills" Mode="In" Type="String" />
+            <Parameter Name="Resume" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertCategory">
+            <Parameter Name="Cate_name" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertEmployer">
+            <Parameter Name="User_id" Mode="In" Type="Int32" />
+            <Parameter Name="Company_Name" Mode="In" Type="String" />
+            <Parameter Name="Location" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertJob">
+            <Parameter Name="Employee_id" Mode="In" Type="Int32" />
+            <Parameter Name="Jobtitle" Mode="In" Type="String" />
+            <Parameter Name="Job_des" Mode="In" Type="String" />
+            <Parameter Name="Skills_req" Mode="In" Type="String" />
+            <Parameter Name="Experience" Mode="In" Type="String" />
+            <Parameter Name="Salary" Mode="In" Type="Decimal" />
+            <Parameter Name="Location" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertReg">
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="Email" Mode="In" Type="String" />
+            <Parameter Name="Password" Mode="In" Type="String" />
+            <Parameter Name="Phone" Mode="In" Type="Int64" />
+            <Parameter Name="Role" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Login">
+            <Parameter Name="Email" Mode="In" Type="String" />
+            <Parameter Name="Password" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ScheduleInterview">
+            <Parameter Name="appli_id" Mode="In" Type="Int32" />
+            <Parameter Name="inte_date" Mode="In" Type="DateTime" />
+            <Parameter Name="inte_mode" Mode="In" Type="String" />
+            <Parameter Name="Remark" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ViewCategory" ReturnType="Collection(MVCprojectModel.sp_ViewCategory_Result)" />
+          <FunctionImport Name="sp_ViewJobs" ReturnType="Collection(MVCprojectModel.sp_ViewJobs_Result)" />
+          <FunctionImport Name="sp_ViewUsers" />
+        </EntityContainer>
+        <ComplexType Name="sp_ViewCategory_Result">
+          <Property Type="Int32" Name="cate_id" Nullable="false" />
+          <Property Type="String" Name="Cate_name" Nullable="false" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="sp_ViewJobs_Result">
+          <Property Type="Int32" Name="Job_id" Nullable="false" />
+          <Property Type="Int32" Name="Employee_id" Nullable="false" />
+          <Property Type="String" Name="Jobtitle" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Job_des" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Skills_req" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Experience" Nullable="false" MaxLength="100" />
+          <Property Type="Decimal" Name="Salary" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="Location" Nullable="false" MaxLength="100" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MVCprojectModelStoreContainer" CdmEntityContainer="MVCprojectEntities">
+          <EntitySetMapping Name="appli_tab">
+            <EntityTypeMapping TypeName="MVCprojectModel.appli_tab">
+              <MappingFragment StoreEntitySet="appli_tab">
+                <ScalarProperty Name="Application_id" ColumnName="Application_id" />
+                <ScalarProperty Name="Job_id" ColumnName="Job_id" />
+                <ScalarProperty Name="Candidate_id" ColumnName="Candidate_id" />
+                <ScalarProperty Name="Apply_date" ColumnName="Apply_date" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Candi_tab">
+            <EntityTypeMapping TypeName="MVCprojectModel.Candi_tab">
+              <MappingFragment StoreEntitySet="Candi_tab">
+                <ScalarProperty Name="candi_id" ColumnName="candi_id" />
+                <ScalarProperty Name="User_id" ColumnName="User_id" />
+                <ScalarProperty Name="Qualification" ColumnName="Qualification" />
+                <ScalarProperty Name="Skills" ColumnName="Skills" />
+                <ScalarProperty Name="Resume" ColumnName="Resume" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="cate_tab">
+            <EntityTypeMapping TypeName="MVCprojectModel.cate_tab">
+              <MappingFragment StoreEntitySet="cate_tab">
+                <ScalarProperty Name="cate_id" ColumnName="cate_id" />
+                <ScalarProperty Name="Cate_name" ColumnName="Cate_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Ep_tab">
+            <EntityTypeMapping TypeName="MVCprojectModel.Ep_tab">
+              <MappingFragment StoreEntitySet="Ep_tab">
+                <ScalarProperty Name="Employee_Id" ColumnName="Employee_Id" />
+                <ScalarProperty Name="User_id" ColumnName="User_id" />
+                <ScalarProperty Name="Company_Name" ColumnName="Company_Name" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="inte_tab">
+            <EntityTypeMapping TypeName="MVCprojectModel.inte_tab">
+              <MappingFragment StoreEntitySet="inte_tab">
+                <ScalarProperty Name="inte_id" ColumnName="inte_id" />
+                <ScalarProperty Name="appli_id" ColumnName="appli_id" />
+                <ScalarProperty Name="inte_date" ColumnName="inte_date" />
+                <ScalarProperty Name="inte_mode" ColumnName="inte_mode" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="job_tab">
+            <EntityTypeMapping TypeName="MVCprojectModel.job_tab">
+              <MappingFragment StoreEntitySet="job_tab">
+                <ScalarProperty Name="Job_id" ColumnName="Job_id" />
+                <ScalarProperty Name="Employee_id" ColumnName="Employee_id" />
+                <ScalarProperty Name="Jobtitle" ColumnName="Jobtitle" />
+                <ScalarProperty Name="Job_des" ColumnName="Job_des" />
+                <ScalarProperty Name="Skills_req" ColumnName="Skills_req" />
+                <ScalarProperty Name="Experience" ColumnName="Experience" />
+                <ScalarProperty Name="Salary" ColumnName="Salary" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Regi_tab">
+            <EntityTypeMapping TypeName="MVCprojectModel.Regi_tab">
+              <MappingFragment StoreEntitySet="Regi_tab">
+                <ScalarProperty Name="User_id" ColumnName="User_id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="RegisterDate" ColumnName="RegisterDate" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_ApplyJob" FunctionName="MVCprojectModel.Store.sp_ApplyJob" />
+          <FunctionImportMapping FunctionImportName="sp_InsertCandidate" FunctionName="MVCprojectModel.Store.sp_InsertCandidate" />
+          <FunctionImportMapping FunctionImportName="sp_InsertCategory" FunctionName="MVCprojectModel.Store.sp_InsertCategory" />
+          <FunctionImportMapping FunctionImportName="sp_InsertEmployer" FunctionName="MVCprojectModel.Store.sp_InsertEmployer" />
+          <FunctionImportMapping FunctionImportName="sp_InsertJob" FunctionName="MVCprojectModel.Store.sp_InsertJob" />
+          <FunctionImportMapping FunctionImportName="sp_InsertReg" FunctionName="MVCprojectModel.Store.sp_InsertReg" />
+          <FunctionImportMapping FunctionImportName="sp_Login" FunctionName="MVCprojectModel.Store.sp_Login" />
+          <FunctionImportMapping FunctionImportName="sp_ScheduleInterview" FunctionName="MVCprojectModel.Store.sp_ScheduleInterview" />
+          <FunctionImportMapping FunctionImportName="sp_ViewCategory" FunctionName="MVCprojectModel.Store.sp_ViewCategory">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVCprojectModel.sp_ViewCategory_Result">
+                <ScalarProperty Name="cate_id" ColumnName="cate_id" />
+                <ScalarProperty Name="Cate_name" ColumnName="Cate_name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_ViewJobs" FunctionName="MVCprojectModel.Store.sp_ViewJobs">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="MVCprojectModel.sp_ViewJobs_Result">
+                <ScalarProperty Name="Job_id" ColumnName="Job_id" />
+                <ScalarProperty Name="Employee_id" ColumnName="Employee_id" />
+                <ScalarProperty Name="Jobtitle" ColumnName="Jobtitle" />
+                <ScalarProperty Name="Job_des" ColumnName="Job_des" />
+                <ScalarProperty Name="Skills_req" ColumnName="Skills_req" />
+                <ScalarProperty Name="Experience" ColumnName="Experience" />
+                <ScalarProperty Name="Salary" ColumnName="Salary" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_ViewUsers" FunctionName="MVCprojectModel.Store.sp_ViewUsers" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

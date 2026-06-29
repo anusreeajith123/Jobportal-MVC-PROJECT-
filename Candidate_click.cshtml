@@ -1,0 +1,37 @@
+﻿@model Jobportal.Models.Candidate
+@{
+    ViewBag.Title = "Candidate_click";
+}
+
+<h2>Candidate Profile</h2>
+
+@using (Html.BeginForm("Candidate_click", "Candi", FormMethod.Post,
+       new { enctype = "multipart/form-data" }))
+{
+<table>
+    <tr>
+        <td>Qualification</td>
+        <td>@Html.TextBoxFor(m => m.Qualification)</td>
+    </tr>
+
+    <tr>
+        <td>Skills</td>
+        <td>@Html.TextBoxFor(m => m.Skills)</td>
+    </tr>
+
+    <tr>
+        <td>Resume</td>
+        <td>
+            <input type="file" name="resumefile" />
+        </td>
+    </tr>
+
+    <tr>
+        <td></td>
+        <td>
+            <input type="submit" value="Save" />
+        </td>
+    </tr>
+</table>}
+
+@ViewBag.Message

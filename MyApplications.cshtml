@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Jobportal.Models.Application>
+@{
+    ViewBag.Title = "MyApplications";
+}
+
+<h2>MyApplications</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Job Title</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Applied Date</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+<tr>
+    <td>@item.JobTitle</td>
+    <td>@item.Location</td>
+    <td>@item.Status</td>
+    <td>@item.ApplyDate</td>
+</tr>}
+</table>
